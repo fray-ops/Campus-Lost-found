@@ -1,0 +1,151 @@
+
+/* Common CSS */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+    color: #222222;
+}
+
+/* Header */
+
+header {
+    background-color: #17365d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin: 8px 0;
+}
+
+/* Navigation */
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main Content */
+
+main {
+    width: 85%;
+    max-width: 900px;
+    margin: 25px auto;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+/* Form Section */
+
+.form-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-section h2 {
+    color: #17365d;
+}
+
+form {
+    margin-top: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* Buttons */
+
+button {
+    display: inline-block;
+    background-color: #1d5d99;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #123f6b;
+}
+
+.reset-button {
+    background-color: #687887;
+}
+
+.reset-button:hover {
+    background-color: #4c5a67;
+}
+
+/* Links */
+
+.form-section a {
+    color: #1d5d99;
+}
+
+/* Error Message */
+
+.error-message {
+    color: #b42318;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background-color: #17365d;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 25px;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    main {
+        width: 90%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+}
