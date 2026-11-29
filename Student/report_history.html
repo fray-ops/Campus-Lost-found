@@ -40,9 +40,10 @@
                         <li><a href="profile.html">Profile &amp; Settings</a></li>
                     </ul>
                 </nav>
+
                 <div id="aside_ex_text">
                     <h4>Campus Security Desk</h4>
-                    <p>Location: Ground Floor, Building D <br> Helpline: +880 155******8 </p>
+                    <p>Location: Ground Floor, Building D <br> Helpline: +880 155******8</p>
                 </div>
             </aside>
 
@@ -53,15 +54,69 @@
                 </div>
 
                 <div id="tab_controls">
-                    <button type="button" id="tab_reports" class="tab_btn active_tab" onclick="switchHistoryTab('reports')">My Reported Items (<span id="report_count">0</span>)</button>
-                    <button type="button" id="tab_claims" class="tab_btn" onclick="switchHistoryTab('claims')">My Ownership Claims (<span id="claim_count">0</span>)</button>
+                    <button type="button" id="tab_reports" class="tab_btn active_tab" onclick="switchHistoryTab('reports')">
+                        My Reported Items (<span id="report_count">0</span>)
+                    </button>
+
+                    <button type="button" id="tab_claims" class="tab_btn" onclick="switchHistoryTab('claims')">
+                        My Ownership Claims (<span id="claim_count">0</span>)
+                    </button>
                 </div>
 
                 <p id="action_msg"></p>
 
                 <div id="history_table_wrapper">
                     <h3 id="table_section_title">Submitted Property Reports</h3>
-                    <div id="dynamic_table_container"></div>
+
+                    <!-- Reports Table -->
+                    <div id="reports_table_container">
+
+                        <p id="no_reports_msg" style="display: none;">
+                            No property reports found.
+                        </p>
+
+                        <table id="reports_table">
+                            <thead>
+                                <tr>
+                                    <th>Report ID</th>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Location</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="report_table_body">
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <!-- Claims Table -->
+                    <div id="claims_table_container" style="display: none;">
+
+                        <p id="no_claims_msg" style="display: none;">
+                            No ownership claims found.
+                        </p>
+
+                        <table id="claims_table">
+                            <thead>
+                                <tr>
+                                    <th>Claim ID</th>
+                                    <th>Item ID</th>
+                                    <th>Item Name</th>
+                                    <th>Submitted Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="claim_table_body">
+                            </tbody>
+                        </table>
+
+                    </div>
+
                 </div>
             </main>
         </div>
