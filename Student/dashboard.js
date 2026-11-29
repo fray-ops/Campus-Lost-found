@@ -24,7 +24,7 @@ window.onload = function () {
         });
     }
 
-    let notifLink = document.querySelector("#header_navigation ul li:first-child a");
+    let notifLink = document.getElementById("notificationLink");
     if (notifLink) {
         notifLink.innerText = "Notifications(1)";
         notifLink.addEventListener("click", function (event) {
