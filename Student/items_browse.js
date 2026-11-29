@@ -4,11 +4,11 @@ function matchesCategory(selectedCat, cardCatText) {
 
     let c = cardCatText.toLowerCase();
 
-    if (selectedCat === "electronics" && c.indexOf("electronics") !== -1) return true;
-    if (selectedCat === "accessories" && (c.indexOf("bags") !== -1 || c.indexOf("wallets") !== -1)) return true;
-    if (selectedCat === "documents" && (c.indexOf("documents") !== -1 || c.indexOf("ids") !== -1)) return true;
-    if (selectedCat === "stationery" && (c.indexOf("books") !== -1 || c.indexOf("stationery") !== -1)) return true;
-    if (selectedCat === "keys" && c.indexOf("keys") !== -1) return true;
+    if (selectedCat === "electronics" && c.includes("electronics")) return true;
+   if (selectedCat === "accessories" && (c.includes("bags") || c.includes("wallets"))) return true;
+    if (selectedCat === "documents" && (c.includes("documents") || c.includes("ids"))) return true;
+    if (selectedCat === "stationery" && (c.includes("books") || c.includes("stationery"))) return true;
+    if (selectedCat === "keys" && c.includes("keys")) return true;
 
     return false;
 }
@@ -18,20 +18,17 @@ function matchesLocation(selectedLoc, cardLocText) {
 
     let l = cardLocText.toLowerCase();
 
-    if (selectedLoc === "building-d" && l.indexOf("building d") !== -1) return true;
-    if (selectedLoc === "central-library" && l.indexOf("library") !== -1) return true;
-    if (selectedLoc === "cafeteria" && l.indexOf("cafeteria") !== -1) return true;
-    if (selectedLoc === "annex" && l.indexOf("annex") !== -1) return true;
-    if (selectedLoc === "basement" && l.indexOf("basement") !== -1) return true;
-
+if (selectedLoc === "building-d" && l.includes("building d")) return true;
+if (selectedLoc === "central-library" && l.includes("library")) return true;
+if (selectedLoc === "cafeteria" && l.includes("cafeteria")) return true;
+if (selectedLoc === "annex" && l.includes("annex")) return true;
+if (selectedLoc === "basement" && l.includes("basement")) return true;
     return false;
 }
 
 function filterListings(event) {
-    if (event) {
         event.preventDefault();
-    }
-
+    
     let searchQuery = document.getElementById("search").value.trim().toLowerCase();
     let categoryVal = document.getElementById("filter_category").value;
     let locationVal = document.getElementById("filter_location").value;
@@ -46,7 +43,7 @@ function filterListings(event) {
         let cardCategory = metaSpans[0] ? metaSpans[0].innerText : "";
         let cardLocation = metaSpans[1] ? metaSpans[1].innerText : "";
 
-        let matchKeyword = searchQuery === "" || title.indexOf(searchQuery) !== -1 || desc.indexOf(searchQuery) !== -1 || cardLocation.toLowerCase().indexOf(searchQuery) !== -1;
+        let matchKeyword = searchQuery === "" || title.includes(searchQuery) || desc.includes(searchQuery) || cardLocation.toLowerCase().includes(searchQuery);
         let matchCat = matchesCategory(categoryVal, cardCategory);
         let matchLoc = matchesLocation(locationVal, cardLocation);
 
@@ -63,35 +60,32 @@ function filterListings(event) {
         statsCount.innerText = visibleCount;
     }
 
-    let gridContainer = document.querySelector("#main_body > div:last-of-type");
-    let emptyMsg = document.getElementById("no_results_msg");
+let gridContainer = document.getElementById("itemGrid");
+let emptyMsg = document.getElementById("no_results_msg");
 
-    if (visibleCount === 0) {
-        if (!emptyMsg) {
-            emptyMsg = document.createElement("p");
-            emptyMsg.id = "no_results_msg";
-            emptyMsg.style.gridColumn = "1 / -1";
-            emptyMsg.style.textAlign = "center";
-            emptyMsg.style.padding = "24px";
-            emptyMsg.style.backgroundColor = "#ffffff";
-            emptyMsg.style.border = "1px solid #e2e8f0";
-            emptyMsg.style.borderRadius = "10px";
-            emptyMsg.style.color = "#64748b";
-            emptyMsg.style.fontWeight = "600";
-            emptyMsg.innerText = "No matching items found. Try adjusting your search or filter selections.";
-            gridContainer.appendChild(emptyMsg);
-        }
-    } else if (emptyMsg) {
+if (visibleCount === 0) {
+
+    if (emptyMsg === null) {
+        let message = document.createElement("p");
+
+        message.id = "no_results_msg";
+        message.innerText = "No matching items found. Try adjusting your search.";
+
+        gridContainer.appendChild(message);
+    }
+
+} else {
+
+    if (emptyMsg !== null) {
         emptyMsg.remove();
     }
+}
 
     return false;
 }
 
 function resetFilters(event) {
-    if (event) {
         event.preventDefault();
-    }
 
     document.getElementById("search").value = "";
     document.getElementById("filter_category").value = "";
@@ -103,9 +97,11 @@ function resetFilters(event) {
 }
 
 function withdrawListing(button) {
+
     if (confirm("Are you sure you want to withdraw this report?")) {
         let card = button.closest(".item-card");
-        card.remove();
+        let actions = card.querySelector(".card-actions");
+        actions.innerHTML = '<a href="#" class="btn btn-primary">Claim Item</a>';
         filterListings();
     }
 }
@@ -119,11 +115,5 @@ window.onload = function () {
         });
     }
 
-    let params = new URLSearchParams(window.location.search);
-    let qParam = params.get("q");
-
-    if (qParam && searchInput) {
-        searchInput.value = qParam;
-        filterListings();
-    }
+  
 };
