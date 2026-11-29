@@ -36,7 +36,7 @@ function validateClaimForm(event) {
         return false;
     }
 
-    let cleanPhone = phoneVal.replace(/[\s-]/g, "");
+    let cleanPhone = phoneVal.replaceAll(" ", "").replaceAll("-", "");
     let phonePattern = /^(?:\+8801|01)[3-9]\d{8}$/;
 
     if (cleanPhone === "") {
@@ -135,29 +135,20 @@ function resetInputBorders() {
         "proof_file"
     ];
 
-    for (let id of ids) {
-        let element = document.getElementById(id);
+   for (let i = 0; i < ids.length; i++) {
+    let element = document.getElementById(ids[i]);
 
-        if (element) {
-            element.style.borderColor = "#cbd5e1";
-        }
+    if (element) {
+        element.style.borderColor = "#cbd5e1";
     }
+}
 }
 
 function setupLiveCharacterCounter() {
     let descInput = document.getElementById("ownership_proof_desc");
+    let counter = document.getElementById("desc_counter");
 
-    if (!descInput) return;
-
-    let counter = document.createElement("p");
-
-    counter.id = "desc_counter";
-    counter.style.fontSize = "12px";
-    counter.style.color = "#64748b";
-    counter.style.marginTop = "4px";
-    counter.innerText = "Characters typed: 0 / 10 minimum";
-
-    descInput.parentNode.appendChild(counter);
+    if (!descInput || !counter) return;
 
     descInput.addEventListener("input", function () {
         let len = descInput.value.trim().length;
