@@ -97,9 +97,11 @@ function resetFilters(event) {
 }
 
 function withdrawListing(button) {
+
     if (confirm("Are you sure you want to withdraw this report?")) {
         let card = button.closest(".item-card");
-        card.remove();
+        let actions = card.querySelector(".card-actions");
+        actions.innerHTML = '<a href="#" class="btn btn-primary">Claim Item</a>';
         filterListings();
     }
 }
@@ -113,11 +115,5 @@ window.onload = function () {
         });
     }
 
-    let params = new URLSearchParams(window.location.search);
-    let qParam = params.get("q");
-
-    if (qParam && searchInput) {
-        searchInput.value = qParam;
-        filterListings();
-    }
+  
 };
