@@ -64,13 +64,16 @@ window.onload = function () {
     renderActiveTab();
 };
 
+
 function switchHistoryTab(tabName) {
     currentTab = tabName;
+
     document.getElementById("action_msg").innerText = "";
 
     updateTabButtons();
     renderActiveTab();
 }
+
 
 function updateTabButtons() {
     document.getElementById("report_count").innerText = myReports.length;
@@ -83,48 +86,53 @@ function updateTabButtons() {
         btnReports.classList.add("active_tab");
         btnClaims.classList.remove("active_tab");
 
-        document.getElementById("table_section_title").innerText = "Submitted Property Reports";
+        document.getElementById("table_section_title").innerText =
+            "Submitted Property Reports";
+
     } else {
         btnClaims.classList.add("active_tab");
         btnReports.classList.remove("active_tab");
 
-        document.getElementById("table_section_title").innerText = "Submitted Ownership Verification Claims";
+        document.getElementById("table_section_title").innerText =
+            "Submitted Ownership Verification Claims";
     }
 }
+
 
 function renderActiveTab() {
-    let container = document.getElementById("dynamic_table_container");
-    container.innerHTML = "";
+    let reportsContainer = document.getElementById("reports_table_container");
+    let claimsContainer = document.getElementById("claims_table_container");
 
     if (currentTab === "reports") {
-        renderReportsTable(container);
+        reportsContainer.style.display = "block";
+        claimsContainer.style.display = "none";
+
+        renderReportsTable();
+
     } else {
-        renderClaimsTable(container);
+        reportsContainer.style.display = "none";
+        claimsContainer.style.display = "block";
+
+        renderClaimsTable();
     }
 }
 
-function renderReportsTable(container) {
+
+function renderReportsTable() {
+    let tableBody = document.getElementById("report_table_body");
+    let table = document.getElementById("reports_table");
+    let noReportsMsg = document.getElementById("no_reports_msg");
+
+    tableBody.innerHTML = "";
+
     if (myReports.length === 0) {
-        let p = document.createElement("p");
-        p.style.color = "#64748b";
-        p.style.padding = "12px 0";
-        p.innerText = "No property reports found.";
-        container.appendChild(p);
+        table.style.display = "none";
+        noReportsMsg.style.display = "block";
         return;
     }
 
-    let table = document.createElement("table");
-    let headRow = document.createElement("tr");
-
-    let headers = ["Report ID", "Item Name", "Category", "Location", "Date", "Status"];
-
-    for (let h of headers) {
-        let th = document.createElement("th");
-        th.innerText = h;
-        headRow.appendChild(th);
-    }
-
-    table.appendChild(headRow);
+    table.style.display = "table";
+    noReportsMsg.style.display = "none";
 
     for (let r of myReports) {
         let tr = document.createElement("tr");
@@ -147,6 +155,7 @@ function renderReportsTable(container) {
         let statusSpan = document.createElement("span");
 
         statusSpan.innerText = r.status;
+
         statusSpan.className = r.status === "Resolved"
             ? "badge badge_resolved"
             : "badge badge_pending";
@@ -154,34 +163,26 @@ function renderReportsTable(container) {
         tdStatus.appendChild(statusSpan);
         tr.appendChild(tdStatus);
 
-        table.appendChild(tr);
+        tableBody.appendChild(tr);
     }
-
-    container.appendChild(table);
 }
 
-function renderClaimsTable(container) {
+
+function renderClaimsTable() {
+    let tableBody = document.getElementById("claim_table_body");
+    let table = document.getElementById("claims_table");
+    let noClaimsMsg = document.getElementById("no_claims_msg");
+
+    tableBody.innerHTML = "";
+
     if (myClaims.length === 0) {
-        let p = document.createElement("p");
-        p.style.color = "#64748b";
-        p.style.padding = "12px 0";
-        p.innerText = "No ownership claims found.";
-        container.appendChild(p);
+        table.style.display = "none";
+        noClaimsMsg.style.display = "block";
         return;
     }
 
-    let table = document.createElement("table");
-    let headRow = document.createElement("tr");
-
-    let headers = ["Claim ID", "Item ID", "Item Name", "Submitted Date", "Actions"];
-
-    for (let h of headers) {
-        let th = document.createElement("th");
-        th.innerText = h;
-        headRow.appendChild(th);
-    }
-
-    table.appendChild(headRow);
+    table.style.display = "table";
+    noClaimsMsg.style.display = "none";
 
     for (let c of myClaims) {
         let tr = document.createElement("tr");
@@ -213,16 +214,16 @@ function renderClaimsTable(container) {
             };
 
             tdAction.appendChild(cancelBtn);
+
         } else {
             tdAction.innerText = "Ready at Building D Desk";
         }
 
         tr.appendChild(tdAction);
-        table.appendChild(tr);
+        tableBody.appendChild(tr);
     }
-
-    container.appendChild(table);
 }
+
 
 function withdrawClaim(claimId) {
     let confirmWithdraw = confirm("Withdraw ownership claim " + claimId + "?");
@@ -237,18 +238,23 @@ function withdrawClaim(claimId) {
     renderActiveTab();
 
     let msg = document.getElementById("action_msg");
+
     msg.style.color = "#d93025";
     msg.innerText = "Claim " + claimId + " has been withdrawn.";
 }
+
 
 function validateSearch(event) {
     let searchInput = document.getElementById("search");
 
     if (searchInput && searchInput.value.trim() === "") {
         event.preventDefault();
+
         alert("Please enter an item keyword to search.");
+
         searchInput.style.borderColor = "#d93025";
         searchInput.focus();
+
         return false;
     }
 
