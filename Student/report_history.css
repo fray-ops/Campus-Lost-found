@@ -55,12 +55,10 @@ header input[type="text"] {
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 header input[type="text"]:focus {
     border-color: #1a73e8;
-    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
 }
 
 #submit {
@@ -72,11 +70,6 @@ header input[type="text"]:focus {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-#submit:hover {
-    background-color: #1557b0;
 }
 
 #header_navigation ul {
@@ -93,7 +86,6 @@ header input[type="text"]:focus {
     color: #334155;
     padding: 6px 10px;
     border-radius: 4px;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #header_navigation ul li a:hover {
@@ -140,7 +132,6 @@ aside {
     font-size: 14px;
     padding: 10px 14px;
     border-radius: 6px;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #aside_navigation ul li a:hover {
@@ -205,12 +196,6 @@ aside {
     background-color: #ffffff;
     color: #475569;
     cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.tab_btn:hover {
-    background-color: #f1f5f9;
-    color: #0f172a;
 }
 
 .tab_btn.active_tab {
@@ -222,7 +207,6 @@ aside {
 #action_msg {
     font-size: 13px;
     font-weight: 600;
-    color: #137333;
     margin-bottom: 12px;
 }
 
@@ -271,16 +255,6 @@ tr:hover {
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
-}
-
-.badge_lost {
-    background-color: #fef3c7;
-    color: #b45309;
-}
-
-.badge_found {
-    background-color: #e6f4ea;
-    color: #137333;
 }
 
 .badge_pending {
