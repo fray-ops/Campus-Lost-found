@@ -1,14 +1,10 @@
 
-/* Common CSS */
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f2f5f9;
     color: #222222;
 }
-
-/* Header */
 
 header {
     background-color: #17365d;
@@ -25,7 +21,6 @@ header p {
     margin: 8px 0;
 }
 
-/* Navigation */
 
 nav {
     margin-top: 15px;
@@ -41,8 +36,6 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* Main Content */
-
 main {
     width: 85%;
     max-width: 900px;
@@ -52,8 +45,6 @@ main {
     border: 1px solid #dddddd;
     border-radius: 8px;
 }
-
-/* Form Section */
 
 .form-section {
     max-width: 600px;
@@ -85,8 +76,6 @@ select {
     font-size: 15px;
 }
 
-/* Buttons */
-
 button {
     display: inline-block;
     background-color: #1d5d99;
@@ -110,20 +99,14 @@ button:hover {
     background-color: #4c5a67;
 }
 
-/* Links */
-
 .form-section a {
     color: #1d5d99;
 }
-
-/* Error Message */
 
 .error-message {
     color: #b42318;
     font-weight: bold;
 }
-
-/* Footer */
 
 footer {
     background-color: #17365d;
@@ -132,8 +115,6 @@ footer {
     padding: 12px;
     margin-top: 25px;
 }
-
-/* Responsive Design */
 
 @media screen and (max-width: 600px) {
 
