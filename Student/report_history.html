@@ -1,131 +1,199 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>My Reports and Claims - Campus Lost and Found</title>
-        <link rel="stylesheet" href="report_history.css">
-    </head>
-    <body>
-        <header>
-            <div id="header_text">
-                <h1>Campus Lost &amp; Found</h1>
-                <p>AIUB</p>
-            </div>
+<head>
+    <meta charset="UTF-8">
+    <title>My Reports and Claims - Campus Lost and Found</title>
+    <link rel="stylesheet" href="report_history.css">
+</head>
+<body>
 
-            <form action="items_browse.html" method="get" onsubmit="return validateSearch(event)">
-                <label for="search">Search</label>
-                <input type="text" id="search" name="q" placeholder="Search lost item, bag, pen .....">
-                <button id="submit" type="submit">Submit</button>
-            </form>
-
-            <nav id="header_navigation">
-                <ul>
-                    <li><a href="dashboard.html">Notifications(1)</a></li>
-                    <li><a href="profile.html">Jobayer (Student)</a></li>
-                    <li><a href="..login/login.html">Logout</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <div>
-            <aside>
-                <nav id="aside_navigation">
-                    <h1>Portal Navigation</h1>
-                    <ul>
-                        <li><a href="dashboard.html">Dashboard</a></li>
-                        <li><a href="items_browse.html">Browse Listing</a></li>
-                        <li><a href="report_lost.html">Report Lost Property</a></li>
-                        <li><a href="report_history.html">My Reports and Claims</a></li>
-                        <li><a href="profile.html">Profile &amp; Settings</a></li>
-                    </ul>
-                </nav>
-
-                <div id="aside_ex_text">
-                    <h4>Campus Security Desk</h4>
-                    <p>Location: Ground Floor, Building D <br> Helpline: +880 155******8</p>
-                </div>
-            </aside>
-
-            <main id="main_body">
-                <div id="main_head">
-                    <h1>My Reports &amp; Ownership Claims</h1>
-                    <p>Track the verification status of your lost property reports, found item notices, and submitted ownership claims.</p>
-                </div>
-
-                <div id="tab_controls">
-                    <button type="button" id="tab_reports" class="tab_btn active_tab" onclick="switchHistoryTab('reports')">
-                        My Reported Items (<span id="report_count">0</span>)
-                    </button>
-
-                    <button type="button" id="tab_claims" class="tab_btn" onclick="switchHistoryTab('claims')">
-                        My Ownership Claims (<span id="claim_count">0</span>)
-                    </button>
-                </div>
-
-                <p id="action_msg"></p>
-
-                <div id="history_table_wrapper">
-                    <h3 id="table_section_title">Submitted Property Reports</h3>
-
-                    <!-- Reports Table -->
-                    <div id="reports_table_container">
-
-                        <p id="no_reports_msg" style="display: none;">
-                            No property reports found.
-                        </p>
-
-                        <table id="reports_table">
-                            <thead>
-                                <tr>
-                                    <th>Report ID</th>
-                                    <th>Item Name</th>
-                                    <th>Category</th>
-                                    <th>Location</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="report_table_body">
-                            </tbody>
-                        </table>
-
-                    </div>
-
-                    <!-- Claims Table -->
-                    <div id="claims_table_container" style="display: none;">
-
-                        <p id="no_claims_msg" style="display: none;">
-                            No ownership claims found.
-                        </p>
-
-                        <table id="claims_table">
-                            <thead>
-                                <tr>
-                                    <th>Claim ID</th>
-                                    <th>Item ID</th>
-                                    <th>Item Name</th>
-                                    <th>Submitted Date</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="claim_table_body">
-                            </tbody>
-                        </table>
-
-                    </div>
-
-                </div>
-            </main>
+    <header>
+        <div id="header_text">
+            <h1>Campus Lost &amp; Found</h1>
+            <p>AIUB</p>
         </div>
 
-        <footer>
-            <p>&copy; 2026 Campus Lost and Found Platform | American International University-Bangladesh (AIUB)</p>
-            <p>CSC 3215 Web Technologies Project | Team <code>HTTP/1.1 200 OK</code></p>
-        </footer>
+        <form action="items_browse.html" method="get" onsubmit="return validateSearch(event)">
+            <label for="search">Search</label>
+            <input type="text" id="search" name="q" placeholder="Search lost item, bag, pen .....">
+            <button id="submit" type="submit">Submit</button>
+        </form>
 
-        <script src="report_history.js"></script>
-    </body>
+        <nav id="header_navigation">
+            <ul>
+                <li><a href="dashboard.html">Notifications(1)</a></li>
+                <li><a href="profile.html">Jobayer (Student)</a></li>
+                <li><a href="../login/login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div>
+        <aside>
+            <nav id="aside_navigation">
+                <h1>Portal Navigation</h1>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="items_browse.html">Browse Listing</a></li>
+                    <li><a href="report_lost.html">Report Lost Property</a></li>
+                    <li><a href="report_history.html">My Reports and Claims</a></li>
+                    <li><a href="profile.html">Profile &amp; Settings</a></li>
+                </ul>
+            </nav>
+
+            <div id="aside_ex_text">
+                <h4>Campus Security Desk</h4>
+                <p>Location: Ground Floor, Building D <br> Helpline: +880 155******8</p>
+            </div>
+        </aside>
+
+        <main id="main_body">
+
+            <div id="main_head">
+                <h1>My Reports &amp; Ownership Claims</h1>
+                <p>Track the verification status of your lost property reports, found item notices, and submitted ownership claims.</p>
+            </div>
+
+            <div id="tab_controls">
+
+                <button type="button" id="tab_reports" class="tab_btn active_tab" onclick="switchHistoryTab('reports')">
+                    My Reported Items (<span id="report_count">4</span>)
+                </button>
+
+                <button type="button" id="tab_claims" class="tab_btn" onclick="switchHistoryTab('claims')">
+                    My Ownership Claims (<span id="claim_count">2</span>)
+                </button>
+
+            </div>
+
+            <p id="action_msg"></p>
+
+            <div id="history_table_wrapper">
+
+                <h3 id="table_section_title">Submitted Property Reports</h3>
+
+                <!-- Reports Table -->
+                <div id="reports_table_container">
+
+                    <p id="no_reports_msg" style="display:none;">
+                        No property reports found.
+                    </p>
+
+                    <table id="reports_table">
+
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="report_table_body">
+
+                            <tr>
+                                <td>RPT-2026-014</td>
+                                <td>Casio FX-991EX ClassWiz</td>
+                                <td>Electronics</td>
+                                <td>Building D, Room 204</td>
+                                <td>27 Oct 2026</td>
+                                <td><span class="badge badge_pending">In Custody</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT-2026-011</td>
+                                <td>Navy Blue Backpack</td>
+                                <td>Bags &amp; Wallets</td>
+                                <td>Main Cafeteria</td>
+                                <td>26 Oct 2026</td>
+                                <td><span class="badge badge_pending">In Custody</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT-2026-008</td>
+                                <td>AIUB Student ID Card</td>
+                                <td>Documents &amp; IDs</td>
+                                <td>Library 3rd Floor</td>
+                                <td>24 Oct 2026</td>
+                                <td><span class="badge badge_pending">In Custody</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT-2026-003</td>
+                                <td>Algorithms Study Notebook</td>
+                                <td>Books &amp; Stationery</td>
+                                <td>Building D, Room 101</td>
+                                <td>18 Oct 2026</td>
+                                <td><span class="badge badge_resolved">Resolved</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <!-- Claims Table -->
+                <div id="claims_table_container" style="display:none;">
+
+                    <p id="no_claims_msg" style="display:none;">
+                        No ownership claims found.
+                    </p>
+
+                    <table id="claims_table">
+
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Item ID</th>
+                                <th>Item Name</th>
+                                <th>Submitted Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="claim_table_body">
+
+                            <tr>
+                                <td>CLM-1001</td>
+                                <td>#ITM-2026-101</td>
+                                <td>Casio FX-991EX ClassWiz</td>
+                                <td>28 Oct 2026</td>
+                                <td>
+                                    <button type="button" class="btn_action btn_delete" onclick="withdrawClaim('CLM-1001')">
+                                        Withdraw Claim
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>CLM-0987</td>
+                                <td>#ITM-2026-074</td>
+                                <td>Black Steel Water Flask</td>
+                                <td>15 Oct 2026</td>
+                                <td>Ready at Building D Desk</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Campus Lost and Found Platform | American International University-Bangladesh (AIUB)</p>
+        <p>CSC 3215 Web Technologies Project | Team <code>HTTP/1.1 200 OK</code></p>
+    </footer>
+
+    <script src="report_history.js"></script>
+
+</body>
 </html>
