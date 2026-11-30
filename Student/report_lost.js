@@ -5,8 +5,6 @@ window.onload = function () {
 
     let description = document.getElementById("description");
 
-    // Description Character Counter
-
     description.addEventListener("input", function () {
 
         let count = description.value.length;
@@ -15,9 +13,6 @@ window.onload = function () {
             count + " / 200 characters";
 
     });
-
-
-    // Reset Form Message
 
     document.getElementById("lost_property_form").addEventListener("reset", function () {
 
@@ -32,8 +27,6 @@ window.onload = function () {
 
 };
 
-
-// Lost Form Validation
 
 function validateLostForm(event) {
 
@@ -52,8 +45,6 @@ function validateLostForm(event) {
     let msg = document.getElementById("msg");
 
 
-    // Item Name Check
-
     if (itemName.value.trim().length < 3) {
 
         showError(itemName, "Item name must be at least 3 characters.");
@@ -62,17 +53,12 @@ function validateLostForm(event) {
     }
 
 
-    // Category Check
-
     if (category.value === "") {
 
         showError(category, "Please select an item category.");
 
         return false;
     }
-
-
-    // Description Check
 
     if (description.value.trim().length < 3 ||
         description.value.trim().length > 200) {
@@ -82,9 +68,6 @@ function validateLostForm(event) {
         return false;
     }
 
-
-    // Location Check
-
     if (location.value === "") {
 
         showError(location, "Please select the last seen location.");
@@ -92,8 +75,6 @@ function validateLostForm(event) {
         return false;
     }
 
-
-    // Date Check
 
     if (date.value === "") {
 
@@ -115,18 +96,12 @@ function validateLostForm(event) {
         return false;
     }
 
-
-    // Time Check
-
     if (time.value === "") {
 
         showError(time, "Please enter the approximate time.");
 
         return false;
     }
-
-
-    // Image Check
 
     let imageName = "No image attached";
 
@@ -156,8 +131,6 @@ function validateLostForm(event) {
     }
 
 
-    // Create New Report
-
     let newReport = {
 
         reportId: "LST-" + (3001 + lostReports.length),
@@ -180,8 +153,6 @@ function validateLostForm(event) {
     lostReports.push(newReport);
 
 
-    // Success Message
-
     msg.style.color = "#137333";
 
     msg.innerText =
@@ -189,12 +160,9 @@ function validateLostForm(event) {
         newReport.reportId;
 
 
-    // Show Report Table
-
     renderLostReportsTable();
 
 
-    // Clear Form
 
     document.getElementById("lost_property_form").reset();
 
@@ -203,7 +171,6 @@ function validateLostForm(event) {
 }
 
 
-// Show Error Message
 
 function showError(input, message) {
 
@@ -220,7 +187,6 @@ function showError(input, message) {
 }
 
 
-// Reset Input Borders
 
 function resetFieldBorders() {
 
@@ -243,7 +209,6 @@ function resetFieldBorders() {
 }
 
 
-// Search Validation
 
 function validateSearch(event) {
 
@@ -271,91 +236,3 @@ function validateSearch(event) {
 
 }
 
-
-// Display Submitted Reports
-
-function renderLostReportsTable() {
-
-    let mainBody = document.getElementById("main_body");
-
-    let container = document.getElementById("lost_log_container");
-
-
-    // Create Table Container
-
-    if (!container) {
-
-        container = document.createElement("div");
-
-        container.id = "lost_log_container";
-
-        mainBody.appendChild(container);
-
-    }
-
-
-    container.innerHTML = "<h3>Submitted Lost Property Reports</h3>";
-
-
-    let table = document.createElement("table");
-
-
-    // Table Heading
-
-    let headers = [
-        "Report ID",
-        "Item Name",
-        "Category",
-        "Last Seen",
-        "Loss Date/Time",
-        "Status"
-    ];
-
-    let headerRow = document.createElement("tr");
-
-    for (let heading of headers) {
-
-        let th = document.createElement("th");
-
-        th.innerText = heading;
-
-        headerRow.appendChild(th);
-
-    }
-
-    table.appendChild(headerRow);
-
-
-    // Table Data
-
-    for (let item of lostReports) {
-
-        let row = document.createElement("tr");
-
-        let values = [
-            item.reportId,
-            item.itemName,
-            item.category,
-            item.location,
-            item.dateTime,
-            item.status
-        ];
-
-        for (let value of values) {
-
-            let td = document.createElement("td");
-
-            td.innerText = value;
-
-            row.appendChild(td);
-
-        }
-
-        table.appendChild(row);
-
-    }
-
-
-    container.appendChild(table);
-
-}
