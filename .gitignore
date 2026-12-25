@@ -1,0 +1,3 @@
+# Ignore uploaded lost item images
+Student/uploads/lost_items/*
+!Student/uploads/lost_items/.gitkeep
